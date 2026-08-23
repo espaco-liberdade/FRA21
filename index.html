@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 21: Em Restaurantes e Bares - Francês</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes Google (Playfair para títulos, Inter para leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --france-blue: #0055A4;
+            --france-red: #EF4135;
+            --france-white: #FFFFFF;
+            --text-dark: #1f2937;
+            --bg-color: #f3f4f6;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .title-font { font-family: 'Playfair Display', serif; }
+        .fr-blue-text { color: var(--france-blue); }
+        .fr-red-text { color: var(--france-red); }
+
+        /* Container Principal com margens seguras para Mobile */
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Botão Menu (Topo e Rodapé) */
+        .menu-btn {
+            display: block;
+            background-color: var(--text-dark);
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+        .menu-btn:hover {
+            background-color: var(--france-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Introdução do Módulo */
+        .module-intro { 
+            background-color: var(--france-blue); 
+            color: white; 
+            padding: 2rem; 
+            border-radius: 12px; 
+            text-align: center; 
+            margin-bottom: 2.5rem; 
+            box-shadow: var(--card-shadow);
+        }
+        .module-intro h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin: 0;}
+        .module-intro h3 { font-size: 1.3rem; font-weight: 600; opacity: 0.9; margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 1px;}
+        .module-intro p { margin-top: 1rem; line-height: 1.6; font-size: 1.05rem;}
+
+        /* Cabeçalho da Aula */
+        .lesson-header { 
+            padding: 2rem 1.5rem; 
+            background: linear-gradient(to bottom right, #f0f5ff, #e0ebff);
+            border-left: 8px solid var(--france-blue); 
+            text-align: center; 
+            border-radius: 12px; 
+            margin-bottom: 2.5rem;
+        }
+        .lesson-header h2 { font-size: 1.2rem; color: var(--france-red); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;}
+        .lesson-header h1 { font-size: 2.4rem; color: var(--france-blue); margin: 0.5rem 0; line-height: 1.2; }
+        .lesson-header p { font-size: 1.05rem; color: #4b5563; margin-top: 1rem; }
+
+        /* Títulos de Seção */
+        .section-header { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; 
+            color: var(--france-blue); 
+            border-bottom: 3px solid var(--france-blue); 
+            padding-bottom: 0.5rem; 
+            margin-top: 2.5rem; 
+            margin-bottom: 1.5rem; 
+            display: flex; 
+            align-items: center; 
+        }
+        .section-header span { font-size: 2rem; margin-right: 0.8rem; }
+
+        /* Caixas de Texto (Gramática/Dicas) */
+        .grammar-box { 
+            background-color: #f9fafb; 
+            border: 1px solid #e5e7eb; 
+            border-radius: 12px; 
+            padding: 1.5rem; 
+            margin-bottom: 1.5rem; 
+        }
+        .grammar-box h4 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.4rem; 
+            color: var(--france-blue); 
+            margin-top: 0; 
+            margin-bottom: 1rem; 
+        }
+        
+        /* Dica de Pronúncia */
+        .pronunciation-tip { 
+            background-color: #fffbe6; 
+            border: 1px solid #fde68a; 
+            border-left: 5px solid #f59e0b; 
+            padding: 1.5rem; 
+            margin-top: 1.5rem; 
+            margin-bottom: 1.5rem;
+            border-radius: 12px; 
+        }
+        .pronunciation-tip h4 { color: #b45309; font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; margin-top: 0;}
+        .ipa-sound { font-weight: bold; color: #b45309; }
+
+        /* Tabelas Clássicas Otimizadas (Para Gramática) */
+        .table-wrapper { overflow-x: auto; margin-top: 1rem; margin-bottom: 1rem; border-radius: 8px; border: 1px solid #d1d5db; }
+        .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 400px; }
+        .grammar-table th, .grammar-table td { border: 1px solid #d1d5db; padding: 12px; text-align: left; vertical-align: middle; }
+        .grammar-table th { background-color: #dbeafe; color: #1e3a8a; font-weight: 600; }
+        .grammar-table tr:nth-child(even) { background-color: #f3f4f6; }
+
+        /* Botão de Áudio Inline (Para as Tabelas de Gramática) */
+        .inline-audio-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-left: 6px;
+            color: var(--france-blue);
+            transition: transform 0.2s;
+            padding: 0;
+            vertical-align: middle;
+        }
+        .inline-audio-btn:hover {
+            transform: scale(1.2);
+        }
+
+        /* ========================================================
+           GRID RESPONSIVO DE CARDS (Para Frases e Vocabulário)
+           ======================================================== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+            gap: 15px;
+            margin-top: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        @media (min-width: 600px) {
+            .vocab-grid { grid-template-columns: 1fr 1fr; } /* 2 colunas no desktop/tablet */
+        }
+
+        .vocab-item {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-left: 4px solid var(--france-blue);
+        }
+
+        /* Topo do Card: Exemplo em Francês + Botão de Áudio */
+        .vocab-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .vocab-fr {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            padding-right: 10px;
+        }
+        .vocab-ipa-word {
+            display: block;
+            font-family: Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--france-red);
+            margin-top: 4px;
+        }
+        
+        /* Botão de Áudio */
+        .audio-btn {
+            background-color: #f0f5ff;
+            border: 1px solid #dbeafe;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            color: var(--france-blue);
+        }
+        .audio-btn:hover, .audio-btn:active {
+            background-color: var(--france-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Detalhes do Card */
+        .vocab-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .vocab-pt {
+            font-size: 0.95rem;
+            color: #374151;
+            font-weight: 600;
+        }
+        .vocab-tip {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-style: italic;
+            background: #f9fafb;
+            padding: 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        /* Texto e Quiz */
+        .text-container { background-color: #fff; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; line-height: 1.6; margin-bottom: 1.5rem;}
+        .quiz-container { background-color: #f0f5ff; border: 1px solid #93c5fd; padding: 1.5rem; margin-top: 1.5rem; border-radius: 12px; }
+        .quiz-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .quiz-container li { margin-bottom: 1rem; font-weight: 600;}
+        .quiz-container ul { list-style-type: upper-alpha; padding-left: 1.5rem; margin-top: 0.5rem; font-weight: 400;}
+        
+        /* Secção 6: Exercícios */
+        .exercises-container { background-color: #fafafa; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; }
+        .exercises-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .exercises-container li { margin-bottom: 0.8rem; }
+        .fill-in-blank { display: inline-block; width: 100px; border-bottom: 1px solid #999; margin: 0 5px; text-align: center; }
+
+        /* Acordeão (Gabarito) */
+        details { cursor: pointer; margin-top: 1.5rem; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; }
+        summary { font-weight: 600; color: var(--france-blue); padding-left: 5px; outline: none; }
+        .answer { background-color: #e0f2fe; padding: 1rem; border-radius: 5px; margin-top: 1rem; font-size: 0.95rem; color: #1e3a8a;}
+
+        /* Rodapé */
+        .page-footer { margin-top: 3rem; padding-top: 1rem; text-align: center; }
+        .footer-line { display: flex; height: 4px; width: 100%; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <!-- Botão Voltar ao Menu (TOPO) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Introdução ao Módulo 3 -->
+        <section class="module-intro">
+            <h2>Módulo 3: Interações e Serviços</h2>
+            <h3>Bem-vindo(a) ao Nível B1!</h3>
+            <p>Parabéns por chegar a esta nova fase! No Módulo 3, vamos aprofundar a sua capacidade de interagir em situações reais e quotidianas. Deixamos para trás as bases e passamos a focar-nos na fluidez e na complexidade. Irá aprender a lidar com serviços, a expressar opiniões e a navegar por cenários mais exigentes, como viagens, saúde e o mundo do trabalho. Prepare-se para elevar o seu francês a um novo patamar! <strong>Bon courage !</strong></p>
+        </section>
+
+        <!-- Secção 1: Apresentação da Aula -->
+        <header class="lesson-header">
+            <h2>Aula 21</h2>
+            <h1 class="title-font">Em Restaurantes e Bares</h1>
+            <p><strong>Tema Central:</strong> Ler um menu, fazer pedidos completos, fazer uma reserva. <br>
+            <strong>Foco Gramatical:</strong> Pronomes de objeto direto (le, la, les) e indireto (lui, leur).</p>
+        </header>
+
+        <!-- Secção 2: Aula Gramatical -->
+        <section>
+            <h3 class="section-header"><span>📖</span>Aula Gramatical</h3>
+            
+            <div class="grammar-box">
+                <h4>Subtópico 1: Pronomes de Objeto Direto (COD)</h4>
+                <p>Os pronomes de objeto direto (<em>Complément d'Objet Direct</em>) substituem um substantivo (pessoa ou coisa) que recebe a ação do verbo diretamente, sem uma preposição. Respondem à pergunta <strong>"o quê?"</strong> ou <strong>"quem?"</strong>.</p>
+                <div class="table-wrapper mt-4">
+                    <table class="grammar-table">
+                        <thead>
+                            <tr>
+                                <th>Pronome</th>
+                                <th>Substitui</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>me / m'</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`me`)">🔊</button></td>
+                                <td>me (mim)</td>
+                                <td>Tu <strong>me</strong> vois ? <button class="inline-audio-btn text-sm" onclick="playAudio(`Tu me vois ?`)">🔊</button><br><span class="text-xs text-gray-500">(Tu vês-me?)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>te / t'</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`te`)">🔊</button></td>
+                                <td>te (ti)</td>
+                                <td>Je <strong>t'</strong>appelle ce soir. <button class="inline-audio-btn text-sm" onclick="playAudio(`Je t'appelle ce soir.`)">🔊</button><br><span class="text-xs text-gray-500">(Ligo-te esta noite.)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>le / l'</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`le`)">🔊</button></td>
+                                <td>o / ele (masc. singular)</td>
+                                <td>Je prends le plat du jour. → Je <strong>le</strong> prends. <button class="inline-audio-btn text-sm" onclick="playAudio(`Je le prends.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>la / l'</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`la`)">🔊</button></td>
+                                <td>a / ela (fem. singular)</td>
+                                <td>Je commande la salade. → Je <strong>la</strong> commande. <button class="inline-audio-btn text-sm" onclick="playAudio(`Je la commande.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>nous</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`nous`)">🔊</button></td>
+                                <td>nos (nós)</td>
+                                <td>Le serveur <strong>nous</strong> regarde. <button class="inline-audio-btn text-sm" onclick="playAudio(`Le serveur nous regarde.`)">🔊</button><br><span class="text-xs text-gray-500">(O empregado olha para nós.)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>vous</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`vous`)">🔊</button></td>
+                                <td>vos (vós / o senhor)</td>
+                                <td>Je <strong>vous</strong> attends. <button class="inline-audio-btn text-sm" onclick="playAudio(`Je vous attends.`)">🔊</button><br><span class="text-xs text-gray-500">(Espero por si.)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>les</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`les`)">🔊</button></td>
+                                <td>os / as (plural)</td>
+                                <td>Je voudrais les desserts. → Je <strong>les</strong> voudrais. <button class="inline-audio-btn text-sm" onclick="playAudio(`Je les voudrais.`)">🔊</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-4 font-bold text-gray-800">Posição:</p>
+                <p class="text-gray-700">O pronome COD é colocado <strong>antes</strong> do verbo conjugado. (Ex: Je <strong>le</strong> vois). No <em>passé composé</em>, coloca-se antes do auxiliar. (Ex: Je <strong>l'</strong>ai vu).</p>
+            </div>
+
+            <div class="grammar-box">
+                <h4>Subtópico 2: Pronomes de Objeto Indireto (COI)</h4>
+                <p>Os pronomes de objeto indireto (<em>Complément d'Objet Indirect</em>) substituem um substantivo (geralmente uma pessoa) introduzido pela preposição <strong>à</strong>. Respondem à pergunta <strong>"a quem?"</strong>.</p>
+                <div class="table-wrapper mt-4">
+                     <table class="grammar-table">
+                        <thead>
+                            <tr>
+                                <th>Pronome</th>
+                                <th>Substitui</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>me / m'</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`me`)">🔊</button></td>
+                                <td>a mim</td>
+                                <td>Tu <strong>me</strong> donnes la carte ? <button class="inline-audio-btn text-sm" onclick="playAudio(`Tu me donnes la carte ?`)">🔊</button><br><span class="text-xs text-gray-500">(Dás-me o menu?)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>te / t'</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`te`)">🔊</button></td>
+                                <td>a ti</td>
+                                <td>Je <strong>te</strong> parle. <button class="inline-audio-btn text-sm" onclick="playAudio(`Je te parle.`)">🔊</button><br><span class="text-xs text-gray-500">(Falo contigo.)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>lui</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`lui`)">🔊</button></td>
+                                <td>a ele / a ela (singular)</td>
+                                <td>Je parle au serveur. → Je <strong>lui</strong> parle. <button class="inline-audio-btn text-sm" onclick="playAudio(`Je lui parle.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>nous</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`nous`)">🔊</button></td>
+                                <td>a nós</td>
+                                <td>Il <strong>nous</strong> explique le plat. <button class="inline-audio-btn text-sm" onclick="playAudio(`Il nous explique le plat.`)">🔊</button><br><span class="text-xs text-gray-500">(Ele explica-nos o prato.)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>vous</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`vous`)">🔊</button></td>
+                                <td>a vós / ao senhor</td>
+                                <td>Je <strong>vous</strong> recommande ce vin. <button class="inline-audio-btn text-sm" onclick="playAudio(`Je vous recommande ce vin.`)">🔊</button><br><span class="text-xs text-gray-500">(Recomendo-lhe este vinho.)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>leur</strong> <button class="inline-audio-btn text-sm" onclick="playAudio(`leur`)">🔊</button></td>
+                                <td>a eles / a elas (plural)</td>
+                                <td>Je demande l'addition aux clients. → Je <strong>leur</strong> demande l'addition. <button class="inline-audio-btn text-sm" onclick="playAudio(`Je leur demande l'addition.`)">🔊</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-4 p-3 bg-red-50 border-l-4 border-red-500 rounded text-sm text-gray-800"><strong>Atenção:</strong> Note que <strong>lui</strong> é usado tanto para o masculino ("a ele") como para o feminino ("a ela"). A posição é a mesma que a do COD: <strong>antes</strong> do verbo. (Ex: Je <strong>lui</strong> parle. / Je <strong>lui</strong> ai parlé.).</p>
+            </div>
+
+            <div class="pronunciation-tip">
+                <h4>💡 Dica de Pronúncia: As Ligações com Pronomes</h4>
+                <p>Os pronomes de objeto criam ligações importantes que tornam a fala mais fluida. O 's' final de <code>les</code> e o 's' de <code>nous</code>/<code>vous</code> ligam-se à vogal seguinte com um som de <span class="ipa-sound">/z/</span>.</p>
+                <p class="mt-2">Exemplo: <code>Je les ai vus</code> (Eu vi-os) pronuncia-se "je lê<strong>z-</strong>ê vu" <span class="ipa-sound">/ʒə lez‿ e vy/</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Je les ai vus`)">🔊</button>. <br>
+                <code>Il nous a parlé</code> (Ele falou connosco) pronuncia-se "il nou<strong>z-</strong>á parlé" <span class="ipa-sound">/il nuz‿ a paʁ.le/</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Il nous a parlé`)">🔊</button>.</p>
+            </div>
+        </section>
+
+        <!-- Secção 3: Frases do Tema (Convertidas em Mobile Cards) -->
+        <section>
+            <h3 class="section-header"><span>🗣️</span>Frases do Tema</h3>
+            <p class="mb-4 text-gray-600">Ouça atentamente a pronúncia de cada frase e tente repetir em voz alta. Clique no botão de áudio 🔊 para escutar a voz nativa.</p>
+
+            <!-- Grupo 1: Fazer a Reserva e Chegar -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">A Reserva e a Chegada</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Bonjour, j'ai réservé une table au nom de Silva. <span class="vocab-ipa-word">/bɔ̃.ʒuʁ ʒe ʁe.zɛʁ.ve yn tabl o nɔ̃ də sil.va/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Bonjour, j'ai réservé une table au nom de Silva.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Bom dia, reservei uma mesa em nome de Silva.</div>
+                        <div class="vocab-tip">Pronúncia: bon-júr, jê Rê-zér-vê un tá-ble ô non de sil-vá</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La carte, s'il vous plaît. Le serveur nous l'apporte. <span class="vocab-ipa-word">/la kaʁt sil vu plɛ lə sɛʁ.vœʁ nu la.pɔʁt/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La carte, s'il vous plaît. Le serveur nous l'apporte.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O menu, por favor. O empregado traz-no-lo.</div>
+                        <div class="vocab-tip">Pronúncia: la cárte, sil vu plé. le sér-vér nu la-pór-te</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Qu'est-ce que vous nous conseillez ? <span class="vocab-ipa-word">/kɛs kə vu nu kɔ̃.sɛ.je/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Qu'est-ce que vous nous conseillez ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O que é que nos aconselha?</div>
+                        <div class="vocab-tip">Pronúncia: quésse que vu nu con-sei-ê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je vous conseille le bœuf bourguignon. Je vais le prendre. <span class="vocab-ipa-word">/ʒə vu kɔ̃.sɛj lə bœf buʁ.ɡi.ɲɔ̃ ʒə vɛ lə pʁɑ̃dʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je vous conseille le bœuf bourguignon. Je vais le prendre.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Aconselho-lhe o bœuf bourguignon. Vou pedi-lo.</div>
+                        <div class="vocab-tip">Pronúncia: je vu con-séie le béf bur-gui-nhon. je vé le prândre</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Vous avez choisi ? Je peux prendre votre commande ? <span class="vocab-ipa-word">/vu.z‿ a.ve ʃwa.zi ʒə pø pʁɑ̃dʁ vɔtʁ kɔ.mɑ̃d/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Vous avez choisi ? Je peux prendre votre commande ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Já escolheram? Posso anotar o vosso pedido?</div>
+                        <div class="vocab-tip">Pronúncia: vu-za-vê xuá-zí? je pé prândre vótre co-mânde</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Pour moi, ce sera une salade niçoise. Je la connais. <span class="vocab-ipa-word">/puʁ mwa sə sʁa yn sa.lad ni.swaz ʒə la kɔ.nɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Pour moi, ce sera une salade niçoise. Je la connais.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Para mim, será uma salada niçoise. Eu conheço-a.</div>
+                        <div class="vocab-tip">Pronúncia: pur muá, se se-Rá un sa-láde ni-suáze. je la co-né</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Et pour mon ami, il voudrait le steak-frites. <span class="vocab-ipa-word">/e puʁ mɔ̃.n‿ a.mi il vu.dʁɛ lə stɛk fʁit/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Et pour mon ami, il voudrait le steak-frites.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">E para o meu amigo, ele queria o bife com batatas fritas.</div>
+                        <div class="vocab-tip">Pronúncia: e pur mon-a-mí, il vu-dré le stéque-fríte</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grupo 2: O Serviço e os Pedidos com Pronomes -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">O Serviço e os Pedidos</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le serveur lui apporte son plat. <span class="vocab-ipa-word">/lə sɛʁ.vœʁ lɥi a.pɔʁt sɔ̃ pla/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le serveur lui apporte son plat.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O empregado traz-lhe o prato dele.</div>
+                        <div class="vocab-tip">Pronúncia: le sér-vér luí a-pórte son plá</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Et comme boisson ? Je peux vous apporter de l'eau ? <span class="vocab-ipa-word">/e kɔm bwa.sɔ̃ ʒə pø vu.z‿ a.pɔʁ.te də lo/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Et comme boisson ? Je peux vous apporter de l'eau ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">E para beber? Posso trazer-vos água?</div>
+                        <div class="vocab-tip">Pronúncia: e cóme buá-son? je pé vu-za-por-tê de lô</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Oui, apportez-nous une carafe d'eau. <span class="vocab-ipa-word">/wi a.pɔʁ.te nu yn ka.ʁaf do/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Oui, apportez-nous une carafe d'eau.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Sim, traga-nos um jarro de água.</div>
+                        <div class="vocab-tip">Pronúncia: uí, a-por-tê-nu un ca-Ráfe dô</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'aime beaucoup les desserts. Je vais les regarder. <span class="vocab-ipa-word">/ʒɛm bo.ku le de.sɛʁ ʒə vɛ le ʁə.ɡaʁ.de/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'aime beaucoup les desserts. Je vais les regarder.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Gosto muito das sobremesas. Vou vê-las.</div>
+                        <div class="vocab-tip">Pronúncia: jém bô-cu lê dê-sér. je vé lê Re-gar-dê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La serveuse leur a recommandé la crème brûlée. <span class="vocab-ipa-word">/la sɛʁ.vøz lœʁ a ʁə.kɔ.mɑ̃.de la kʁɛm bʁy.le/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La serveuse leur a recommandé la crème brûlée.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A empregada recomendou-lhes o leite-creme.</div>
+                        <div class="vocab-tip">Pronúncia: la sér-véze lér á Re-co-man-dê la créme bru-lê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le menu du jour, vous le proposez le soir ? <span class="vocab-ipa-word">/lə mə.ny dy ʒuʁ vu lə pʁɔ.po.ze lə swaʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le menu du jour, vous le proposez le soir ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O menu do dia, vocês propõem-no à noite?</div>
+                        <div class="vocab-tip">Pronúncia: le me-nu du júr, vu le pro-pô-zê le suár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Non, nous ne le servons que le midi. <span class="vocab-ipa-word">/nɔ̃ nu nə lə sɛʁ.vɔ̃ kə lə mi.di/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Non, nous ne le servons que le midi.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Não, só o servimos ao almoço.</div>
+                        <div class="vocab-tip">Pronúncia: non, nu ne le sér-von que le mi-dí</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Vous avez des plats végétariens ? Oui, nous les avons. <span class="vocab-ipa-word">/vu.z‿ a.ve de pla ve.ʒe.ta.ʁjɛ̃ wi nu le.z‿ a.vɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Vous avez des plats végétariens ? Oui, nous les avons.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Têm pratos vegetarianos? Sim, temo-los.</div>
+                        <div class="vocab-tip">Pronúncia: vu-za-vê dê plá vê-jê-ta-Ri-an? uí, nu lê-za-von</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le café, vous le voulez comment ? <span class="vocab-ipa-word">/lə ka.fe vu lə vu.le kɔ.mɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le café, vous le voulez comment ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O café, como o quer?</div>
+                        <div class="vocab-tip">Pronúncia: le ca-fê, vu le vu-lê co-man</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je le prends sans sucre. <span class="vocab-ipa-word">/ʒə lə pʁɑ̃ sɑ̃ sykʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je le prends sans sucre.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Bebo-o sem açúcar.</div>
+                        <div class="vocab-tip">Pronúncia: je le pran san súcre</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grupo 3: Interações Diversas com Pronomes -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Interações Diversas (com pronomes)</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je parle au chef. Je lui dis que c'est excellent. <span class="vocab-ipa-word">/ʒə paʁl o ʃɛf ʒə lɥi di kə sɛ.t‿ ɛk.sɛ.lɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je parle au chef. Je lui dis que c'est excellent.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu falo com o chef. Digo-lhe que está excelente.</div>
+                        <div class="vocab-tip">Pronúncia: je párle ô xéfe. je luí dí que sé-té-ksé-lan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Vous pouvez m'apporter l'addition, s'il vous plaît ? <span class="vocab-ipa-word">/vu pu.ve ma.pɔʁ.te la.di.sjɔ̃ sil vu plɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Vous pouvez m'apporter l'addition, s'il vous plaît ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Pode trazer-me a conta, por favor?</div>
+                        <div class="vocab-tip">Pronúncia: vu pu-vê ma-por-tê la-di-si-on, sil vu plé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Oui, je vous l'apporte tout de suite. <span class="vocab-ipa-word">/wi ʒə vu la.pɔʁt tu də sɥit/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Oui, je vous l'apporte tout de suite.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Sim, trago-lha já a seguir.</div>
+                        <div class="vocab-tip">Pronúncia: uí, je vu la-pórte tu de suíte</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai téléphoné à mes parents pour leur dire où j'étais. <span class="vocab-ipa-word">/ʒe te.le.fɔ.ne a mɛ pa.ʁɑ̃ puʁ lœʁ diʁ u ʒe.tɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai téléphoné à mes parents pour leur dire où j'étais.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Telefonei aos meus pais para lhes dizer onde estava.</div>
+                        <div class="vocab-tip">Pronúncia: jê tê-lê-fo-nê á mê pa-Ran pur lér díre u jê-té</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Cette soupe est délicieuse. Vous l'avez goûtée ? <span class="vocab-ipa-word">/sɛt sup ɛ de.li.sjøz vu la.ve ɡu.te/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Cette soupe est délicieuse. Vous l'avez goûtée ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Esta sopa é deliciosa. Já a provou?</div>
+                        <div class="vocab-tip">Pronúncia: séte súpe é dê-li-si-éze. vu la-vê gu-tê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je demande au serveur de m'apporter du pain. <span class="vocab-ipa-word">/ʒə də.mɑ̃d o sɛʁ.vœʁ də ma.pɔʁ.te dy pɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je demande au serveur de m'apporter du pain.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Peço ao empregado para me trazer pão.</div>
+                        <div class="vocab-tip">Pronúncia: je de-mânde ô sér-vér de ma-por-tê du pan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il me l'apporte immédiatement. <span class="vocab-ipa-word">/il mə la.pɔʁt i.me.djat.mɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il me l'apporte immédiatement.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ele traz-mo imediatamente.</div>
+                        <div class="vocab-tip">Pronúncia: il me la-pórte i-mê-di-áte-man</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je dois écrire un mail à ma collègue. Je vais lui écrire. <span class="vocab-ipa-word">/ʒə dwa.z‿ e.kʁiʁ ɛ̃ mɛl a ma kɔ.lɛɡ ʒə vɛ lɥi e.kʁiʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je dois écrire un mail à ma collègue. Je vais lui écrire.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tenho de escrever um email à minha colega. Vou escrever-lhe.</div>
+                        <div class="vocab-tip">Pronúncia: je duá-zê-crír an méle á ma co-légue. je vé luí ê-crír</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le serveur explique les plats aux touristes. Il leur explique. <span class="vocab-ipa-word">/lə sɛʁ.vœʁ ɛk.splik le pla o tu.ʁist il lœʁ ɛk.splik/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le serveur explique les plats aux touristes. Il leur explique.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O empregado explica os pratos aos turistas. Ele explica-lhes.</div>
+                        <div class="vocab-tip">Pronúncia: le sér-vér eks-plí-que lê plá ô tu-Ríste. il lér eks-plí-que</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Un pourboire est inclus ? Non, vous pouvez le laisser. <span class="vocab-ipa-word">/ɛ̃ puʁ.bwaʁ ɛ.t‿ ɛ̃.kly nɔ̃ vu pu.ve lə lɛ.se/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Un pourboire est inclus ? Non, vous pouvez le laisser.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A gorjeta está incluída? Não, pode deixá-la.</div>
+                        <div class="vocab-tip">Pronúncia: an pur-buár é-tan-clu? non, vu pu-vê le lé-sê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je vois mes amis au bar. Je les vois. <span class="vocab-ipa-word">/ʒə vwa mɛ.z‿ a.mi o baʁ ʒə le vwa/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je vois mes amis au bar. Je les vois.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Vejo os meus amigos no bar. Eu vejo-os.</div>
+                        <div class="vocab-tip">Pronúncia: je vuá mê-za-mí ô báR. je lê vuá</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Tu as donné mon numéro à Paul ? Oui, je le lui ai donné. <span class="vocab-ipa-word">/ty a dɔ.ne mɔ̃ ny.me.ʁo a pɔl wi ʒə lə lɥi e dɔ.ne/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Tu as donné mon numéro à Paul ? Oui, je le lui ai donné.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Deste o meu número ao Paul? Sim, dei-lho.</div>
+                        <div class="vocab-tip">Pronúncia: tu á do-nê mon nu-mê-Rô á pôle? uí, je le luí ê do-nê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je ne te comprends pas. <span class="vocab-ipa-word">/ʒə nə tə kɔ̃.pʁɑ̃ pa/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je ne te comprends pas.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Não te compreendo.</div>
+                        <div class="vocab-tip">Pronúncia: je ne te com-pran pá</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 4: Texto e Quiz -->
+        <section>
+            <h3 class="section-header"><span>✍️</span>Texto e Quiz</h3>
+            <div class="text-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-gray-200 pb-2">Une Soirée au "Bistrot du Coin"</h4>
+                <p class="text-gray-700">
+                    Hier soir, j'ai invité mon amie Chloé au restaurant. Je lui ai téléphoné dans l'après-midi pour lui proposer un nouveau bistrot qui venait d'ouvrir. Elle a accepté tout de suite. J'ai donc réservé une table pour deux personnes à 20 heures. Quand nous sommes arrivés, un serveur sympathique nous a accueillis. Il nous a montré notre table près de la fenêtre et il nous a donné les cartes.
+                </p>
+                <p class="text-gray-700 mt-4">
+                    J'ai regardé la carte des vins et j'ai choisi un vin rouge de Bordeaux. Le serveur nous l'a apporté rapidement. Pour le plat principal, Chloé hésitait entre le poisson et la viande. Je lui ai conseillé le magret de canard, car je sais qu'elle adore ça. Finalement, elle l'a commandé. Moi, j'ai pris le plat du jour. Pendant que nous attendions, nous avons parlé à nos amis qui étaient à la table d'à côté. Nous leur avons demandé ce qu'ils avaient choisi.
+                </p>
+                <p class="text-gray-700 mt-4">
+                    Nos plats sont arrivés et ils étaient délicieux. Le chef est même venu à notre table. Nous lui avons dit que nous étions très contents du repas. À la fin, j'ai demandé l'addition au serveur. Il me l'a donnée discrètement. C'était une excellente soirée.
+                </p>
+            </div>
+            
+            <div class="quiz-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-blue-200 pb-2">Quiz de Compreensão</h4>
+                <ol>
+                    <li>Qu'est-ce que l'auteur a conseillé à Chloé ?
+                        <ul><li>A) Le poisson du jour.</li><li>B) Le vin de Bordeaux.</li><li>C) Le magret de canard.</li></ul>
+                    </li>
+                    <li class="mt-4">À qui est-ce qu'ils ont parlé pendant le repas ?
+                        <ul><li>A) Au chef cuisinier.</li><li>B) À leurs amis à la table d'à côté.</li><li>C) Au propriétaire du restaurant.</li></ul>
+                    </li>
+                    <li class="mt-4">Comment était le repas, selon l'auteur ?
+                        <ul><li>A) Décevant.</li><li>B) Délicieux.</li><li>C) Trop cher.</li></ul>
+                    </li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito do Quiz</summary>
+                    <div class="answer">1-C, 2-B, 3-B</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Secção 5: Vocabulário da Aula (Convertido para Cards Mobile) -->
+        <section>
+            <h3 class="section-header"><span>📚</span>Vocabulário da Aula</h3>
+            
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le restaurant <span class="vocab-ipa-word">/lə ʁɛs.to.ʁɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le restaurant`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O restaurante</div>
+                        <div class="vocab-tip">Pronúncia: le Rés-to-Ran</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le bar <span class="vocab-ipa-word">/lə baʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le bar`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O bar</div>
+                        <div class="vocab-tip">Pronúncia: le bár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La carte / Le menu <span class="vocab-ipa-word">/la kaʁt/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La carte, Le menu`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A ementa / O menu</div>
+                        <div class="vocab-tip">Pronúncia: la cárte / le me-nu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Réserver <span class="vocab-ipa-word">/ʁe.zɛʁ.ve/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Réserver`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Reservar</div>
+                        <div class="vocab-tip">Pronúncia: Rê-zér-vê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Une table pour... <span class="vocab-ipa-word">/yn tabl puʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Une table pour`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Uma mesa para...</div>
+                        <div class="vocab-tip">Pronúncia: un tá-ble pur</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Commander <span class="vocab-ipa-word">/kɔ.mɑ̃.de/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Commander`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Pedir / Encomendar</div>
+                        <div class="vocab-tip">Pronúncia: co-man-dê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'entrée (f) <span class="vocab-ipa-word">/lɑ̃.tʁe/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'entrée`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A entrada</div>
+                        <div class="vocab-tip">Pronúncia: lan-trê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le plat principal <span class="vocab-ipa-word">/lə pla pʁɛ̃.si.pal/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le plat principal`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O prato principal</div>
+                        <div class="vocab-tip">Pronúncia: le plá pran-si-pále</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le dessert <span class="vocab-ipa-word">/lə de.sɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le dessert`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A sobremesa</div>
+                        <div class="vocab-tip">Pronúncia: le dê-sér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La boisson <span class="vocab-ipa-word">/la bwa.sɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La boisson`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A bebida</div>
+                        <div class="vocab-tip">Pronúncia: la buá-son</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le serveur / La serveuse <span class="vocab-ipa-word">/lə sɛʁ.vœʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le serveur, La serveuse`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O empregado / A empregada</div>
+                        <div class="vocab-tip">Pronúncia: le sér-vér / la sér-véze</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'addition (f) <span class="vocab-ipa-word">/la.di.sjɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'addition`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A conta</div>
+                        <div class="vocab-tip">Pronúncia: la-di-si-on</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le pourboire <span class="vocab-ipa-word">/lə puʁ.bwaʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le pourboire`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A gorjeta</div>
+                        <div class="vocab-tip">Pronúncia: le pur-buár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La viande <span class="vocab-ipa-word">/la vjɑ̃d/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La viande`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A carne</div>
+                        <div class="vocab-tip">Pronúncia: la vi-ânde</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le poisson <span class="vocab-ipa-word">/lə pwa.sɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le poisson`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O peixe</div>
+                        <div class="vocab-tip">Pronúncia: le puá-son</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Les légumes (m) <span class="vocab-ipa-word">/le le.ɡym/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Les légumes`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Os legumes</div>
+                        <div class="vocab-tip">Pronúncia: lê lê-gúme</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le vin (rouge/blanc) <span class="vocab-ipa-word">/lə vɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le vin rouge, Le vin blanc`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O vinho (tinto/branco)</div>
+                        <div class="vocab-tip">Pronúncia: le van</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'eau (f) <span class="vocab-ipa-word">/lo/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'eau`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A água</div>
+                        <div class="vocab-tip">Pronúncia: lô</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Délicieux / Délicieuse <span class="vocab-ipa-word">/de.li.sjø(z)/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Délicieux, Délicieuse`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Delicioso(a)</div>
+                        <div class="vocab-tip">Pronúncia: dê-li-si-é(ze)</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le plat du jour <span class="vocab-ipa-word">/lə pla dy ʒuʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le plat du jour`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O prato do dia</div>
+                        <div class="vocab-tip">Pronúncia: le plá du júr</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 6: Exercícios Práticos -->
+        <section>
+            <h3 class="section-header"><span>✏️</span>Exercícios Práticos</h3>
+            <div class="exercises-container">
+                <p class="mb-4">Substitua a parte sublinhada pelo pronome COD ou COI correto.</p>
+                <ol class="list-decimal pl-5 space-y-4">
+                    <li>Je commande <u>la pizza</u>. -> Je <span class="fill-in-blank"></span> commande.</li>
+                    <li>Il parle <u>à la serveuse</u>. -> Il <span class="fill-in-blank"></span> parle.</li>
+                    <li>Nous regardons <u>le menu</u>. -> Nous <span class="fill-in-blank"></span> regardons.</li>
+                    <li>Elle donne le pourboire <u>au serveur</u>. -> Elle <span class="fill-in-blank"></span> donne le pourboire.</li>
+                    <li>Tu aimes <u>les frites</u> ? -> Tu <span class="fill-in-blank"></span> aimes ?</li>
+                    <li>J'ai téléphoné <u>à mes parents</u>. -> Je <span class="fill-in-blank"></span> ai téléphoné.</li>
+                    <li>Vous prenez <u>le café</u> ? -> Vous <span class="fill-in-blank"></span> prenez ?</li>
+                    <li>Le chef prépare <u>les plats</u>. -> Le chef <span class="fill-in-blank"></span> prépare.</li>
+                    <li>Je recommande ce vin <u>à mon ami</u>. -> Je <span class="fill-in-blank"></span> recommande ce vin.</li>
+                    <li>Tu as vu <u>Paul et Sophie</u> ? -> Tu <span class="fill-in-blank"></span> as vus ?</li>
+                    <li>Le client demande l'addition <u>au serveur</u>. -> Le client <span class="fill-in-blank"></span> demande l'addition.</li>
+                    <li>J'ai acheté <u>cette bouteille de vin</u>. -> Je <span class="fill-in-blank"></span> ai achetée.</li>
+                    <li>Elle montre la photo <u>à ses amies</u>. -> Elle <span class="fill-in-blank"></span> montre la photo.</li>
+                    <li>Nous ne comprenons pas <u>le chef</u>. -> Nous ne <span class="fill-in-blank"></span> comprenons pas.</li>
+                    <li>Je vais dire bonjour <u>au directeur</u>. -> Je vais <span class="fill-in-blank"></span> dire bonjour.</li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito dos Exercícios</summary>
+                    <div class="answer">
+                        1. la | 2. lui | 3. le | 4. lui | 5. les | 6. leur | 7. le | 8. les | 9. lui | 10. les | 11. lui | 12. l' | 13. leur | 14. le | 15. lui
+                    </div>
+                </details>
+            </div>
+        </section>
+        
+        <!-- Secção 7: Conclusão -->
+        <section>
+            <h3 class="section-header"><span>🏁</span>Conclusão e Como Continuar a Aprender</h3>
+            <div class="grammar-box">
+                <p><strong>Excellent travail !</strong> Concluiu a primeira aula do Módulo 3. Dominar os pronomes de objeto direto e indireto é um passo de gigante para falar francês de forma mais fluente e natural, evitando repetições desnecessárias. Agora, consegue interagir num restaurante de forma muito mais sofisticada.</p>
+                
+                <h4 class="mt-4 mb-2 text-xl font-bold">Dicas para praticar:</h4>
+                <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                    <li><strong>Simplifique as Suas Frases:</strong> Quando estiver a praticar, pegue numa frase como "Je donne le livre à mon frère" e pense: como posso dizer isto de forma mais curta? "Je le lui donne".</li>
+                    <li><strong>Seja o Empregado:</strong> Imagine que está a anotar um pedido. "Le client veut le steak. Je le note. Il parle à sa femme. Il lui parle."</li>
+                    <li><strong>Ouça com Atenção:</strong> Em filmes ou séries francesas, preste atenção a como os falantes nativos usam "le, la, les, lui, leur". Vai notar que são usados constantemente!</li>
+                </ul>
+                <p class="mt-4 text-center">Na próxima aula, vamos continuar a usar estes pronomes enquanto aprendemos a falar sobre as nossas <strong>profissões e empregos</strong>. <strong class="fr-blue-text">À bientôt !</strong></p>
+            </div>
+        </section>
+
+        <!-- Botão Voltar ao Menu (RODAPÉ) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn mt-8">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Rodapé Visual -->
+        <footer class="page-footer">
+            <p class="text-xs text-gray-500">Apostila de Francês Completa - Aula 21</p>
+            <div class="footer-line">
+                <div class="w-1/3 fr-blue-bg"></div>
+                <div class="w-1/3 bg-white"></div>
+                <div class="w-1/3 fr-red-bg"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO (Web Speech API Otimizada) -->
+    <script>
+        let voices = [];
+        
+        // Função para carregar as vozes do sistema
+        function loadVoices() { 
+            voices = window.speechSynthesis.getVoices(); 
+        }
+        
+        // Gatilho essencial para carregamento assíncrono no Mobile/Android
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Tentativa de carregamento imediato
+        loadVoices();
+
+        // Função de disparo do Áudio Nativo
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Cancela o áudio atual caso o aluno clique rapidamente em outro
+                window.speechSynthesis.cancel();
+
+                // Converte para minúsculas para otimizar leitura silábica/fonética
+                const textToRead = text.toLowerCase();
+                const utterance = new SpeechSynthesisUtterance(textToRead);
+                
+                // Força o idioma para FRANCÊS
+                utterance.lang = 'fr-FR'; 
+                utterance.rate = 0.85; // Velocidade ideal para aprendizagem
+
+                // Recarrega vozes se a array estiver vazia (bug comum no Android)
+                if (voices.length === 0) {
+                    voices = window.speechSynthesis.getVoices();
+                }
+                
+                // LÓGICA DE SELEÇÃO INTELIGENTE DE VOZ (Anti-sotaque Português)
+                let targetVoice = voices.find(voice => 
+                    voice.lang === 'fr-FR' && (voice.name.includes('Premium') || voice.name.includes('Google') || voice.name.includes('Enhanced') || voice.name.includes('Thomas') || voice.name.includes('Marie'))
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('fr'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                }
+
+                // Toca o áudio
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, a tecnologia de áudio não é suportada no seu navegador. Tente utilizar o Google Chrome ou Safari.");
+            }
+        }
+    </script>
+</body>
+</html>
